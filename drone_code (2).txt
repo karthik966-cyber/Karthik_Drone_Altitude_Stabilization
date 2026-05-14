@@ -87,7 +87,7 @@ Closed Loop Overshoot = 3.72 %
 Conclusion
 PID controller improved system performance.
 Overshoot reduced.
-Settling time achieved required target.
+Settling time achieved required target (< 3 sec).
 Steady-state error minimized.
 System remained stable under wind disturbance.
 -------------------------------------
