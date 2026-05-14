@@ -72,4 +72,23 @@ Closed Loop Performance:
 Rise Time = 0.12 sec
 Settling Time = 2.97 sec
 Overshoot = 3.72 %
-Steady State Value = 1.00
+Steady State Error = 0.0000
+Performance Comparison
+
+Open Loop Rise Time = 0.69 sec
+Closed Loop Rise Time = 0.12 sec
+
+Open Loop Settling Time = 3.74 sec
+Closed Loop Settling Time = 2.97 sec
+
+Open Loop Overshoot = 20.79 %
+Closed Loop Overshoot = 3.72 %
+-------------------------------------
+Conclusion
+PID controller improved system performance.
+Overshoot reduced.
+Settling time achieved required target.
+Steady-state error minimized.
+System remained stable under wind disturbance.
+-------------------------------------
+>> 
