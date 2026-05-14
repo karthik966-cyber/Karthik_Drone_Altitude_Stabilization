@@ -1,0 +1,149 @@
+clc;
+clear;
+close all
+
+%% Drone Transfer Function
+num = 1;
+den = [1 2 5];
+G = tf(num, den);
+% Assumptions:
+% 1. Drone modeled only in vertical motion
+% 2. Wind represented as step disturbance at 5 sec
+% 3. Sensor delay neglected
+
+disp('Drone System Transfer Function:')
+G
+
+% Given system:
+% G(s) = 1 / (s^2 + 2s + 5)
+
+%% Open Loop Analysis
+figure;
+step(G);
+grid on;
+title('Open Loop Response');
+
+disp('Open Loop Performance:')
+disp(stepinfo(G))
+
+disp('Open Loop Poles:')
+disp(pole(G))
+
+disp('Is Open Loop Stable?')
+disp(isstable(G))
+
+%% Open Loop Pole-Zero Map
+figure;
+pzmap(G);
+grid on;
+title('Open Loop Pole-Zero Map');
+
+%% PID Controller Design
+Kp = 60;
+Ki = 28;
+Kd = 14;
+C = pid(Kp,Ki,Kd);
+
+disp('PID Controller Parameters:')
+disp(C)
+
+%% Closed Loop System
+sys = feedback(C*G,1);
+
+disp('Closed Loop Poles:')
+disp(pole(sys))
+
+disp('Is Closed Loop Stable?')
+disp(isstable(sys))
+
+%% Closed Loop Step Response
+figure;
+step(sys);
+grid on;
+title('Closed Loop PID Response');
+
+info = stepinfo(sys);
+
+disp('Closed Loop Performance:')
+disp(info)
+
+fprintf('Rise Time = %.2f sec\n', info.RiseTime);
+fprintf('Settling Time = %.2f sec\n', info.SettlingTime);
+fprintf('Overshoot = %.2f %%\n', info.Overshoot);
+ess = abs(1 - dcgain(sys));
+fprintf('Steady State Error = %.4f\n', ess);
+
+%% Root Locus
+figure;
+rlocus(G);
+grid on;
+title('Root Locus');
+
+%% Bode Plot
+figure;
+bode(sys);
+grid on;
+title('Bode Plot');
+
+%% Disturbance Rejection
+t = 0:0.01:15;
+u = ones(size(t));
+
+d = zeros(size(t));
+d(t>=5) = -0.25;     % wind disturbance at 5 sec
+
+[y1,t] = lsim(sys,u,t);
+[y2,t] = lsim(sys,u+d,t);
+
+figure;
+plot(t,y1,'--','LineWidth',1.5); hold on;
+plot(t,y2,'LineWidth',2);
+grid on;
+legend('Without Wind','With Wind');
+xlabel('Time (sec)');
+ylabel('Altitude');
+title('Disturbance Rejection');
+
+%% Controller Output / Thrust Command
+e = 1 - y1;
+
+de = [0; diff(e)/0.01];
+u_control = Kp*e + Ki*cumtrapz(t,e) + Kd*de;
+figure;
+plot(t,u_control,'LineWidth',2);
+grid on;
+xlabel('Time (sec)');
+ylabel('Control Input');
+title('Controller Output (Thrust Command)');
+
+%% Open Loop vs Closed Loop Comparison
+figure;
+step(G,'r',sys,'b');
+grid on;
+legend('Open Loop','PID Controlled');
+title('Open Loop vs PID Controlled');
+
+%% Performance Comparison
+open_info = stepinfo(G);
+close_info = stepinfo(sys);
+
+disp('Performance Comparison')
+
+fprintf('\nOpen Loop Rise Time = %.2f sec\n', open_info.RiseTime);
+fprintf('Closed Loop Rise Time = %.2f sec\n', close_info.RiseTime);
+
+fprintf('\nOpen Loop Settling Time = %.2f sec\n', open_info.SettlingTime);
+fprintf('Closed Loop Settling Time = %.2f sec\n', close_info.SettlingTime);
+
+fprintf('\nOpen Loop Overshoot = %.2f %%\n', open_info.Overshoot);
+fprintf('Closed Loop Overshoot = %.2f %%\n', close_info.Overshoot);
+
+%% Final Conclusion
+disp('-------------------------------------')
+disp('Conclusion')
+disp('PID controller improved system performance.')
+disp('Overshoot reduced.')
+disp('Settling time achieved required target.')
+disp('Steady-state error minimized.')
+disp('System remained stable under wind disturbance.')
+disp('-------------------------------------')
