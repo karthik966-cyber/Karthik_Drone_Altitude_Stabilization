@@ -1,0 +1,75 @@
+Drone System Transfer Function:
+
+G =
+ 
+        1
+  -------------
+  s^2 + 2 s + 5
+ 
+Continuous-time transfer function.
+Model Properties
+Open Loop Performance:
+         RiseTime: 0.6903
+    TransientTime: 3.7352
+     SettlingTime: 3.7352
+      SettlingMin: 0.1830
+      SettlingMax: 0.2416
+        Overshoot: 20.7866
+       Undershoot: 0
+             Peak: 0.2416
+         PeakTime: 1.5658
+
+Open Loop Poles:
+  -1.0000 + 2.0000i
+  -1.0000 - 2.0000i
+
+Is Open Loop Stable?
+   1
+
+PID Controller Parameters:
+  pid with properties:
+
+              Kp: 60
+              Ki: 28
+              Kd: 14
+              Tf: 0
+        IFormula: ''
+        DFormula: ''
+      InputDelay: 0
+     OutputDelay: 0
+       InputName: {''}
+       InputUnit: {''}
+      InputGroup: [1×1 struct]
+      OutputName: {''}
+      OutputUnit: {''}
+     OutputGroup: [1×1 struct]
+           Notes: [0×1 string]
+        UserData: []
+            Name: ''
+              Ts: 0
+        TimeUnit: 'seconds'
+    SamplingGrid: [1×1 struct]
+
+Closed Loop Poles:
+   -9.4060
+   -6.1065
+   -0.4875
+
+Is Closed Loop Stable?
+   1
+
+Closed Loop Performance:
+         RiseTime: 0.1201
+    TransientTime: 2.9696
+     SettlingTime: 2.9696
+      SettlingMin: 0.9019
+      SettlingMax: 1.0372
+        Overshoot: 3.7210
+       Undershoot: 0
+             Peak: 1.0372
+         PeakTime: 0.2715
+
+Rise Time = 0.12 sec
+Settling Time = 2.97 sec
+Overshoot = 3.72 %
+Steady State Value = 1.00
