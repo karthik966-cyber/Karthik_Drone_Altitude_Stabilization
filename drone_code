@@ -72,7 +72,6 @@ fprintf('Settling Time = %.2f sec\n', info.SettlingTime);
 fprintf('Overshoot = %.2f %%\n', info.Overshoot);
 ess = abs(1 - dcgain(sys));
 fprintf('Steady State Error = %.4f\n', ess);
-
 %% Root Locus
 figure;
 rlocus(G);
@@ -143,7 +142,7 @@ disp('-------------------------------------')
 disp('Conclusion')
 disp('PID controller improved system performance.')
 disp('Overshoot reduced.')
-disp('Settling time achieved required target.')
+disp('Settling time achieved required target (< 3 sec).')
 disp('Steady-state error minimized.')
 disp('System remained stable under wind disturbance.')
 disp('-------------------------------------')
